@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Cocktail - Cocktail Recipe Finder</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container recipe-container">
+    <a href="/" class="back-btn">← Back to Search</a>
+    
+    <div class="recipe-header">
+      <h1>Random Cocktail: <%= cocktail.strDrink %></h1>
+      <div class="recipe-meta">
+        <span class="category"><%= cocktail.strCategory %></span>
+        <span class="glass"><%= cocktail.strGlass %></span>
+        <span class="alcoholic"><%= cocktail.strAlcoholic %></span>
+      </div>
+    </div>
+    
+    <div class="recipe-content">
+      <div class="recipe-image">
+        <img src="<%= cocktail.strDrinkThumb %>" alt="<%= cocktail.strDrink %>">
+      </div>
+      
+      <div class="recipe-details">
+        <div class="ingredients">
+          <h2>Ingredients</h2>
+          <ul>
+            <% ingredients.forEach(ingredient => { %>
+              <li>
+                <span class="measure"><%= ingredient.measure %></span>
+                <span class="ingredient-name"><%= ingredient.name %></span>
+              </li>
+            <% }); %>
+          </ul>
+        </div>
+        
+        <div class="instructions">
+          <h2>Instructions</h2>
+          <p><%= cocktail.strInstructions %></p>
+        </div>
+      </div>
+    </div>
+    
+    <% if (cocktail.strTags) { %>
+      <div class="tags">
+        <h3>Tags</h3>
+        <div class="tag-list">
+          <% cocktail.strTags.split(',').forEach(tag => { %>
+            <span class="tag"><%= tag.trim() %></span>
+          <% }); %>
+        </div>
+      </div>
+    <% } %>
+    
+    <div class="action-buttons">
+      <a href="/random" class="btn primary-btn">Try Another Random Cocktail</a>
+      <a href="/" class="btn secondary-btn">Search More Cocktails</a>
+    </div>
+  </div>
+</body>
+</html>

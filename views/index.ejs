@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cocktail Recipe Finder</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cocktail Recipe Finder</h1>
+      <p>Discover delicious cocktail recipes for your next gathering!</p>
+    </header>
+    
+    <div class="search-section">
+      <form action="/search" method="POST" class="search-form">
+        <input 
+          type="text" 
+          name="cocktailName" 
+          placeholder="Search cocktails by name..." 
+          value="<%= locals.searchTerm ? searchTerm : '' %>" 
+          required
+        >
+        <button type="submit">Search</button>
+      </form>
+      
+      <div class="divider">OR</div>
+      
+      <form action="/filter" method="POST" class="filter-form">
+        <input 
+          type="text" 
+          name="ingredient" 
+          placeholder="Filter by ingredient (e.g., Vodka, Rum)..." 
+          value="<%= locals.filterTerm ? filterTerm : '' %>"
+          required
+        >
+        <button type="submit">Filter</button>
+      </form>
+      
+      <div class="random-container">
+        <a href="/random" class="random-btn">Get Random Cocktail</a>
+      </div>
+    </div>
+    
+    <% if (locals.error) { %>
+      <div class="error-message">
+        <%= error %>
+      </div>
+    <% } %>
+    
+    <% if (locals.cocktails && cocktails.length > 0) { %>
+      <div class="results-info">
+        <% if (locals.searchTerm) { %>
+          <h2>Results for "<%= searchTerm %>"</h2>
+        <% } else if (locals.filterTerm) { %>
+          <h2>Cocktails with "<%= filterTerm %>"</h2>
+        <% } %>
+      </div>
+      
+      <div class="cocktail-grid">
+        <% cocktails.forEach(cocktail => { %>
+          <a href="/cocktail/<%= cocktail.idDrink %>" class="cocktail-card">
+            <img src="<%= cocktail.strDrinkThumb %>" alt="<%= cocktail.strDrink %>">
+            <h3><%= cocktail.strDrink %></h3>
+          </a>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
